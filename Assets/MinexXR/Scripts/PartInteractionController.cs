@@ -22,6 +22,13 @@ namespace MinexXR
         {
             cam = camera;
             orbit = orbitController;
+            if (cam == null)
+                Debug.LogError("[MINEX XR] PartInteractionController.Init recibió una cámara nula; no se detectarán clics sobre las piezas.");
+            if (orbit == null)
+            {
+                Debug.LogError("[MINEX XR] PartInteractionController.Init recibió un controlador de cámara nulo; no se podrá seleccionar piezas.");
+                return;
+            }
             orbit.OnClick += HandleClick;
         }
 

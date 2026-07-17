@@ -29,7 +29,7 @@ namespace MinexXR
 
         void Play(AudioClip clip)
         {
-            if (clip != null) source.PlayOneShot(clip);
+            if (clip != null && source != null) source.PlayOneShot(clip);
         }
 
         static AudioClip BuildClip(string name, (float freq, float dur)[] segments)
@@ -57,7 +57,11 @@ namespace MinexXR
             }
 
             var clip = AudioClip.Create(name, total, 1, rate, false);
-            clip.SetData(data, 0);
+            if (!clip.SetData(data, 0))
+            {
+                Debug.LogWarning($"[MINEX XR] No se pudieron cargar las muestras del tono '{name}'; se omitirá su reproducción.");
+                return null;
+            }
             return clip;
         }
     }
