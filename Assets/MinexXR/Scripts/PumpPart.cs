@@ -72,17 +72,12 @@ namespace MinexXR
         IEnumerator MoveRoutine(Vector3 worldTarget, Action onDone)
         {
             Vector3 start = transform.position;
-            float t = 0f;
-            const float dur = 0.7f;
-            while (t < dur)
+            yield return TweenUtils.Tween(0.7f, k =>
             {
-                t += Time.deltaTime;
-                float k = Mathf.SmoothStep(0f, 1f, t / dur);
                 Vector3 pos = Vector3.Lerp(start, worldTarget, k);
                 pos.y += Mathf.Sin(k * Mathf.PI) * 0.6f;
                 transform.position = pos;
-                yield return null;
-            }
+            });
             transform.position = worldTarget;
             onDone?.Invoke();
         }

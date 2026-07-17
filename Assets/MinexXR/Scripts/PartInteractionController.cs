@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace MinexXR
@@ -39,7 +38,7 @@ namespace MinexXR
                 SetHovered(null);
                 return;
             }
-            if (orbit.IsDragging || IsPointerOverUI())
+            if (orbit.IsDragging || PointerUtils.IsPointerOverUI())
             {
                 SetHovered(null);
                 return;
@@ -71,11 +70,6 @@ namespace MinexXR
             if (hovered != null) hovered.SetHover(false);
             hovered = part;
             if (hovered != null) hovered.SetHover(true);
-        }
-
-        static bool IsPointerOverUI()
-        {
-            return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         }
     }
 }

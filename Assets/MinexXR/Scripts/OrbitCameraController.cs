@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace MinexXR
@@ -50,7 +49,7 @@ namespace MinexXR
                 pressing = true;
                 lastPos = pos;
                 travel = 0f;
-                gestureOverUI = IsOverUI();
+                gestureOverUI = PointerUtils.IsPointerOverUI();
                 IsDragging = false;
             }
 
@@ -78,7 +77,7 @@ namespace MinexXR
                 IsDragging = false;
             }
 
-            if (inputEnabled && !IsOverUI())
+            if (inputEnabled && !PointerUtils.IsPointerOverUI())
             {
                 float scroll = m.scroll.ReadValue().y;
                 if (Mathf.Abs(scroll) > 0.01f)
@@ -93,11 +92,6 @@ namespace MinexXR
         {
             var rot = Quaternion.Euler(pitch, yaw, 0f);
             transform.SetPositionAndRotation(target + rot * new Vector3(0f, 0f, -dist), rot);
-        }
-
-        static bool IsOverUI()
-        {
-            return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         }
     }
 }

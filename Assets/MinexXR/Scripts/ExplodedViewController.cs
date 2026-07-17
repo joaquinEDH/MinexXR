@@ -48,17 +48,11 @@ namespace MinexXR
         IEnumerator Animate(float to)
         {
             float from = factor;
-            float t = 0f;
-            const float dur = 0.9f;
-            while (t < dur)
+            yield return TweenUtils.Tween(0.9f, k =>
             {
-                t += Time.deltaTime;
-                factor = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / dur));
+                factor = Mathf.Lerp(from, to, k);
                 Apply();
-                yield return null;
-            }
-            factor = to;
-            Apply();
+            });
         }
 
         void Apply()
