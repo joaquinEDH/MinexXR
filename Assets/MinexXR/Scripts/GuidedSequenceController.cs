@@ -39,15 +39,43 @@ namespace MinexXR
 
         public void Init(Step[] sequenceSteps, IEnumerable<PumpPart> parts, Func<int, Vector3> trayPositionForStep)
         {
+            if (sequenceSteps == null) throw new ArgumentNullException(nameof(sequenceSteps));
+            if (parts == null) throw new ArgumentNullException(nameof(parts));
+            if (trayPositionForStep == null) throw new ArgumentNullException(nameof(trayPositionForStep));
+
             steps = sequenceSteps;
             trayPosition = trayPositionForStep;
             partById = new Dictionary<string, PumpPart>();
             foreach (var p in parts)
+            {
+                if (p == null || string.IsNullOrEmpty(p.partId))
+                {
+                    Debug.LogWarning("[MINEX XR] Pieza sin identificador válido; se omite del índice de la secuencia guiada.");
+                    continue;
+                }
+                if (partById.ContainsKey(p.partId))
+                {
+                    Debug.LogWarning($"[MINEX XR] Identificador de pieza duplicado '{p.partId}'; se conserva la primera y se ignoran las demás.");
+                    continue;
+                }
                 partById[p.partId] = p;
+            }
+
+            for (int i = 0; i < steps.Length; i++)
+            {
+                var step = steps[i];
+                if (step == null || string.IsNullOrEmpty(step.partId) || !partById.ContainsKey(step.partId))
+                    Debug.LogError($"[MINEX XR] El paso {i + 1} de la secuencia guiada referencia una pieza inexistente ('{step?.partId}'). Revisa la configuración de la secuencia.");
+            }
         }
 
         public void Begin()
         {
+            if (steps == null || steps.Length == 0)
+            {
+                Debug.LogError("[MINEX XR] No se puede iniciar la secuencia guiada: no hay pasos configurados. Verifica que Init() se llamó con pasos válidos.");
+                return;
+            }
             errors = 0;
             startTime = Time.time;
             running = true;
@@ -56,8 +84,9 @@ namespace MinexXR
 
         public void StopSequence()
         {
-            if (running && index >= 0 && index < steps.Length)
-                partById[steps[index].partId].SetTargetHighlight(false);
+            if (running && index >= 0 && index < steps.Length
+                && TryGetPart(steps[index].partId, out var current))
+                current.SetTargetHighlight(false);
             running = false;
             index = -1;
         }
@@ -95,8 +124,18 @@ namespace MinexXR
         {
             index = i;
             var step = steps[i];
-            partById[step.partId].SetTargetHighlight(true);
+            if (TryGetPart(step.partId, out var part))
+                part.SetTargetHighlight(true);
             OnStepChanged?.Invoke(i, steps.Length, step);
+        }
+
+        bool TryGetPart(string partId, out PumpPart part)
+        {
+            if (partById != null && !string.IsNullOrEmpty(partId) && partById.TryGetValue(partId, out part))
+                return true;
+            part = null;
+            Debug.LogError($"[MINEX XR] No se encontró la pieza con identificador '{partId}' requerida por la secuencia guiada. Revisa la configuración de la secuencia.");
+            return false;
         }
     }
 }

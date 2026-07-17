@@ -20,6 +20,8 @@ namespace MinexXR
 
         public void Init(List<PumpPart> pumpParts)
         {
+            if (pumpParts == null)
+                Debug.LogError("[MINEX XR] ExplodedViewController.Init recibió una lista de piezas nula; la vista explosionada no funcionará.");
             parts = pumpParts;
         }
 

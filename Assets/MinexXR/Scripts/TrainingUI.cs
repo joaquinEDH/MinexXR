@@ -43,6 +43,8 @@ namespace MinexXR
         public void Build()
         {
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (font == null)
+                Debug.LogError("[MINEX XR] No se pudo cargar la fuente integrada 'LegacyRuntime.ttf'; los textos de la interfaz podrían no mostrarse.");
 
             var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasGo.transform.SetParent(transform, false);
