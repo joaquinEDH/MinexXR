@@ -103,11 +103,10 @@ namespace MinexXR
 
         void BuildGround()
         {
-            var ground = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            var ground = PrimitiveFactory.CreateColored(PrimitiveType.Cylinder, new Color(0.14f, 0.15f, 0.18f));
             ground.name = "Plataforma";
             ground.transform.position = new Vector3(0f, -0.87f, 0f);
             ground.transform.localScale = new Vector3(9f, 0.02f, 9f);
-            ground.GetComponent<Renderer>().material.color = new Color(0.14f, 0.15f, 0.18f);
             ground.layer = 2; // Ignore Raycast: no interfiere con la selección de piezas
         }
 

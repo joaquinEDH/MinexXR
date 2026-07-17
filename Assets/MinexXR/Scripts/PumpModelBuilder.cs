@@ -117,13 +117,11 @@ namespace MinexXR
 
         static GameObject Piece(PrimitiveType type, Transform parent, Vector3 localPos, Vector3 localEuler, Vector3 localScale, Color color)
         {
-            var go = GameObject.CreatePrimitive(type);
+            var go = PrimitiveFactory.CreateColored(type, color);
             go.transform.SetParent(parent, false);
             go.transform.localPosition = localPos;
             go.transform.localEulerAngles = localEuler;
             go.transform.localScale = localScale;
-            var r = go.GetComponent<Renderer>();
-            r.material.color = color;
             return go;
         }
     }

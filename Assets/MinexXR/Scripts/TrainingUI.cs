@@ -149,13 +149,7 @@ namespace MinexXR
             feedbackGroup.gameObject.SetActive(true);
             feedbackGroup.alpha = 1f;
             yield return new WaitForSeconds(2.2f);
-            float t = 0f;
-            while (t < 0.5f)
-            {
-                t += Time.deltaTime;
-                feedbackGroup.alpha = 1f - t / 0.5f;
-                yield return null;
-            }
+            yield return TweenUtils.Tween(0.5f, k => feedbackGroup.alpha = 1f - k, smooth: false);
             feedbackGroup.gameObject.SetActive(false);
         }
 
